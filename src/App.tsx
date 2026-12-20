@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from "react-router";
+import { lazy, Suspense } from "react";
 import { HomePage } from "./features/home/HomePage";
 import { ProductCatalogPage } from "./features/catalog/ProductCatalogPage";
 import { ProductDetailPage } from "./features/catalog/ProductDetailPage";
@@ -12,6 +13,13 @@ import { CustomerDashboardPage } from "./features/auth/CustomerDashboardPage";
 import { AccountUnavailablePage } from "./features/auth/AccountUnavailablePage";
 import { SignedOutPage } from "./features/auth/SignedOutPage";
 import { ProtectedRoute } from "./features/auth/ProtectedRoute";
+
+const SupplierOnboarding = lazy(() => import("./features/supplier/SupplierOnboardingPage"));
+const SupplierRoute = lazy(() => import("./features/supplier/SupplierManagement").then((m) => ({ default: m.SupplierRoute })));
+const SupplierDashboard = lazy(() => import("./features/supplier/SupplierManagement").then((m) => ({ default: m.SupplierDashboard })));
+const SupplierProfile = lazy(() => import("./features/supplier/SupplierManagement").then((m) => ({ default: m.SupplierProfile })));
+const SupplierOffers = lazy(() => import("./features/supplier/SupplierManagement").then((m) => ({ default: m.SupplierOffers })));
+const SupplierOfferEditor = lazy(() => import("./features/supplier/SupplierManagement").then((m) => ({ default: m.SupplierOfferEditor })));
 
 function App() {
   return (
@@ -29,6 +37,16 @@ function App() {
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/account-unavailable" element={<AccountUnavailablePage />} />
       <Route path="/signed-out" element={<SignedOutPage />} />
+
+      <Route path="/supplier/onboarding" element={<ProtectedRoute><Suspense fallback={<p role="status">Loading supplier page…</p>}><SupplierOnboarding /></Suspense></ProtectedRoute>} />
+      <Route path="/supplier" element={<ProtectedRoute><Suspense fallback={<p role="status">Loading supplier page…</p>}><SupplierRoute /></Suspense></ProtectedRoute>}>
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<SupplierDashboard />} />
+        <Route path="profile" element={<SupplierProfile />} />
+        <Route path="offers" element={<SupplierOffers />} />
+        <Route path="offers/new" element={<SupplierOfferEditor />} />
+        <Route path="offers/:offerId/edit" element={<SupplierOfferEditor />} />
+      </Route>
 
       {/* Protected Customer Routes */}
       <Route

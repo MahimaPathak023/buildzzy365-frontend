@@ -14,12 +14,14 @@ async function enableDevMocksIfConfigured(): Promise<void> {
   if (
     import.meta.env.DEV &&
     (import.meta.env.VITE_MOCK_AUTH === "true" ||
-      import.meta.env.VITE_MOCK_COMMERCE === "true")
+      import.meta.env.VITE_MOCK_COMMERCE === "true" ||
+      import.meta.env.VITE_MOCK_SUPPLIER === "true")
   ) {
     const { createBrowserWorker } = await import("./mocks/browser");
     const devWorker = createBrowserWorker({
       includeAuth: import.meta.env.VITE_MOCK_AUTH === "true",
       includeCommerce: import.meta.env.VITE_MOCK_COMMERCE === "true",
+      includeSupplier: import.meta.env.VITE_MOCK_SUPPLIER === "true",
     });
     await devWorker.start({
       onUnhandledFrame: "bypass",

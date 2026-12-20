@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { CheckCircle2, ArrowRight, Store } from "lucide-react";
 import { useAppDispatch } from "../../hooks";
 import { authApi } from "../../services/authApi";
+import { supplierApi } from "../../services/supplierApi";
 import { clearOrderDraft } from "../checkout/orderSlice";
 import { AuthLayout } from "./AuthLayout";
 
@@ -13,6 +14,7 @@ export const SignedOutPage: React.FC = () => {
     // Clear cached customer session and checkout draft after leaving protected
     // routes so no stale user data remains and ProtectedRoute never races to /login.
     dispatch(authApi.util.resetApiState());
+    dispatch(supplierApi.util.resetApiState());
     dispatch(clearOrderDraft());
   }, [dispatch]);
 

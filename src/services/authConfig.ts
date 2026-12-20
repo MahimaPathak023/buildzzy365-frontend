@@ -2,6 +2,12 @@ export interface AuthEnv {
   DEV?: boolean;
   VITE_MOCK_AUTH?: string;
   VITE_MOCK_COMMERCE?: string;
+  VITE_MOCK_SUPPLIER?: string;
+}
+
+export function isMockSupplierEnabled(env?: AuthEnv): boolean {
+  const target = env ?? { DEV: import.meta.env.DEV, VITE_MOCK_SUPPLIER: import.meta.env.VITE_MOCK_SUPPLIER };
+  return target.DEV === true && target.VITE_MOCK_SUPPLIER === "true";
 }
 
 /**

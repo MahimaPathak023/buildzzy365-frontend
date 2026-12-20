@@ -133,6 +133,8 @@ export const CustomerDashboardPage: React.FC = () => {
           </Link>
         </section>
 
+        <Link to="/supplier/onboarding" className="inline-flex text-sm font-bold text-[#086B3A] hover:underline">Become a supplier or manage your supplier account →</Link>
+
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_22rem] gap-6 items-start">
           {/* Recent Orders */}
           <section className="rounded-3xl bg-white border border-slate-200 p-6 shadow-xs space-y-4">

@@ -16,12 +16,10 @@ import { useAppDispatch, useAppSelector } from "../../hooks";
 import { useCustomerSession } from "../../features/auth/useCustomerSession";
 import { selectCartCount, setCartOpen } from "../../features/cart/cartSlice";
 import { selectLocation, setLocation } from "../../features/location/locationSlice";
-import { useNotification } from "./notifications";
 
 export const Header: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { notify } = useNotification();
   const { customer, isAuthenticated } = useCustomerSession();
   const displayName = customer ? customer.email.split("@")[0] : "";
   const cartCount = useAppSelector(selectCartCount);
@@ -155,14 +153,13 @@ export const Header: React.FC = () => {
           <div className="flex items-center space-x-3 md:space-x-4 shrink-0">
             
             {/* Become a Supplier */}
-            <button
-              type="button"
-              onClick={() => notify("Supplier onboarding is not available in this customer portal yet.")}
+            <Link
+              to="/supplier/onboarding"
               className="hidden lg:inline-flex text-xs font-bold text-[#086B3A] bg-[#D1F0DF]/60 hover:bg-[#D1F0DF] border border-emerald-300 px-3.5 py-2 rounded-xl transition-colors items-center gap-1.5"
             >
               <Building2 className="w-3.5 h-3.5 text-[#086B3A]" />
               <span>Become a Supplier</span>
-            </button>
+            </Link>
 
             {/* Shopping Cart Button */}
             <button

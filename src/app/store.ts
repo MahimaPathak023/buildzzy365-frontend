@@ -5,6 +5,7 @@ import orderDraftReducer from "../features/checkout/orderSlice";
 import { authApi } from "../services/authApi";
 import { catalogApi } from "../services/catalogApi";
 import { orderApi } from "../services/orderApi";
+import { supplierApi } from "../services/supplierApi";
 
 export const createAppStore = () =>
   configureStore({
@@ -15,12 +16,14 @@ export const createAppStore = () =>
       [authApi.reducerPath]: authApi.reducer,
       [catalogApi.reducerPath]: catalogApi.reducer,
       [orderApi.reducerPath]: orderApi.reducer,
+      [supplierApi.reducerPath]: supplierApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware().concat(
         authApi.middleware,
         catalogApi.middleware,
         orderApi.middleware,
+        supplierApi.middleware,
       ),
   });
 
